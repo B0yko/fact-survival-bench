@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Status | Velo Labs</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<header class="site-header"><nav><a href="/">Velo Labs</a> <a href="/products/">Products</a> <a href="/docs/">Docs</a> <a href="/blog/">Blog</a></nav></header>
+<main>
+<article>
+<h1>Status</h1>
+<p>Status of every region, refreshed every minute.</p>
+<div id="shell"><p>Loading status…</p></div>
+<div hidden id="S:0"><h2>Regions</h2>
+<p>Frankfurt: operational, 99.98% uptime over 90 days, 12 ms median latency from Berlin.</p>
+<p>Virginia: degraded since 14:20 UTC, 99.71% uptime over 90 days, 31 ms median latency from New York.</p>
+<p>Singapore: operational, 99.95% uptime over 90 days, 9 ms median latency from Jakarta.</p>
+<p>The incident in Virginia affects writes to the queue only; reads and the API are not affected. The next update follows within thirty minutes, or sooner if the state changes.</p>
+</div>
+<script>$RC=function(b,c){/* swap the streamed segment into place */};$RC("B:0","S:0")</script>
+</article>
+</main>
+<footer class="site-footer"><p>Velo Labs is a fictional company: this page is a test fixture of fact-survival.</p></footer>
+</body>
+</html>

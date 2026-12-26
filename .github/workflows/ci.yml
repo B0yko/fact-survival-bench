@@ -1,0 +1,88 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
+        with:
+          enable-cache: true
+      - run: uv sync --frozen
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run mypy src
+
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: src/fact_survival/node/package-lock.json
+      - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
+        with:
+          enable-cache: true
+      - run: uv sync --frozen
+      - run: uv run fact-survival setup-node
+      - run: uv run pytest -q
+      - name: The demo finishes within 10 seconds
+        run: timeout 10 uv run fact-survival demo
+      - name: results/ and the README numbers equal a fresh run
+        run: uv run fact-survival results --check
+      - name: On a difference, show it
+        if: failure()
+        run: |
+          cp README.md /tmp/README.md
+          uv run fact-survival results --out /tmp/fresh --readme /tmp/README.md
+          diff -u results/report.md /tmp/fresh/report.md | head -200 || true
+          diff -u README.md /tmp/README.md | head -60 || true
+
+  # The supported no-Node mode: every `node` on the runner hidden from PATH, the fetch server's
+  # pure-Python fallback and the readability-js errors asserted (tests/test_no_node.py).
+  test-no-node:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
+        with:
+          enable-cache: true
+      - run: make test-no-node
+      - name: The demo names the fallback
+        run: scripts/without-node.sh .venv/bin/fact-survival demo | grep -F "fell back to readabilipy"
+
+  # Runs once the repository is public: macOS runners cost ten times the minutes.
+  test-macos:
+    if: ${{ !github.event.repository.private }}
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
+        with:
+          node-version: "24"
+      - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
+        with:
+          enable-cache: true
+      - run: uv sync --frozen
+      - run: uv run fact-survival setup-node
+      - run: uv run pytest -q
+      - run: uv run fact-survival results --check

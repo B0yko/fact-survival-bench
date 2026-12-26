@@ -1,0 +1,39 @@
+page: mdn-img
+url: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img
+title: <img> HTML image embed element - HTML | MDN
+source: third-party
+licence: CC BY-SA 2.5
+retrieved: '2026-12-06'
+attribution: Mozilla Contributors
+notes: 'D1-D3 from the key-value summary table; D4 dropped: the specification table has no column 2.'
+facts:
+- id: content-categories
+  kind: label_value
+  label: Content categories
+  value: Flow content, phrasing content, embedded content, palpable content.
+  note: D1, summary table
+- id: permitted-content
+  kind: label_value
+  label: Permitted content
+  value: None; it is a void element.
+  note: D2, summary table
+- id: tag-omission
+  kind: label_value
+  label: Tag omission
+  value: Must have a start tag and must not have an end tag.
+  note: D3, summary table
+- id: use-credentials
+  kind: label_value
+  label: use-credentials
+  value: The CORS request is sent with any credentials included (that is, cookies, X.509 certificates, and the Authorization request header).
+  note: D5, first definition with a unique term
+- id: spec-link
+  kind: title_link
+  value: 'HTML # the-img-element'
+  link: https://html.spec.whatwg.org/multipage/embedded-content.html#the-img-element
+  note: D6, first Specifications link
+- id: src-density
+  kind: number
+  label: counted as a
+  value: 1x
+  note: D7, first prose quantity with a unique 3-word label

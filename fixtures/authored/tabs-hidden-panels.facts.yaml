@@ -1,0 +1,25 @@
+page: tabs-hidden-panels
+url: https://velo.example/docs/install/
+title: Install | Velo Labs docs
+source: authored
+markdown_served: false
+summary: tabs whose inactive panels are hidden
+isolates: 'Tabs: only the first panel is visible; the others carry the hidden attribute until a tab is
+  clicked.'
+facts:
+- id: mac-size
+  kind: number
+  label: 'macOS:'
+  value: 38 MB
+- id: linux-glibc
+  kind: label_value
+  label: 'Linux:'
+  value: glibc 2.35
+- id: linux-size
+  kind: number
+  label: 'Linux:'
+  value: 41 MB
+- id: windows-size
+  kind: number
+  label: 'Windows:'
+  value: 44 MB

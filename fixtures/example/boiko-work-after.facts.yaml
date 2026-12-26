@@ -1,0 +1,98 @@
+# Every project tile on boiko.ai /work/: its name must stay linked to its page.
+page: boiko-work-after
+url: https://boiko.ai/work/
+title: AI Engineering Projects & Research — Andrii Boiko
+source: example
+markdown_served: true
+snapshot: built from github.com/B0yko/boiko.ai at commit 5c0e5fa (node scripts/build.mjs), dist/work/index.html
+  and dist/work/index.md
+copyright: content (c) Andrii Boiko, included as test data
+redaction: personal contact addresses replaced with contact@example.com; no declared fact depends on them
+markdown_version: 'dist/work/index.md, served on Accept: text/markdown since 2026-11-22'
+facts:
+- id: ai-reliability-layer
+  kind: title_link
+  value: AI Reliability Layer
+  link: /work/ai-reliability-layer/
+- id: engineering-coordination-layer
+  kind: title_link
+  value: Engineering Coordination Layer
+  link: /work/engineering-coordination-layer/
+- id: company-brain
+  kind: title_link
+  value: Company Brain
+  link: /work/company-brain/
+- id: pii-sanitization
+  kind: title_link
+  value: PII Sanitization Pipeline
+  link: /work/pii-sanitization/
+- id: multi-agent-presales
+  kind: title_link
+  value: Presales Automation
+  link: /work/multi-agent-presales/
+- id: document-intelligence-platform
+  kind: title_link
+  value: Document Intelligence Platform
+  link: /work/document-intelligence-platform/
+- id: quote-agent
+  kind: title_link
+  value: Quote Agent
+  link: /work/quote-agent/
+- id: agent-claimcheck
+  kind: title_link
+  value: agent-claimcheck
+  link: /work/agent-claimcheck/
+- id: cheat-index
+  kind: title_link
+  value: Agent Cheat Index
+  link: /work/cheat-index/
+- id: obey
+  kind: title_link
+  value: obey
+  link: /work/obey/
+- id: pgwarden
+  kind: title_link
+  value: pgwarden
+  link: /work/pgwarden/
+- id: sloptriage
+  kind: title_link
+  value: sloptriage
+  link: /work/sloptriage/
+- id: local-enough
+  kind: title_link
+  value: local-enough
+  link: /work/local-enough/
+- id: taskdistill
+  kind: title_link
+  value: taskdistill
+  link: /work/taskdistill/
+- id: proof-of-done
+  kind: title_link
+  value: proof-of-done
+  link: /work/proof-of-done/
+- id: booking-truth
+  kind: title_link
+  value: booking-truth
+  link: /work/booking-truth/
+- id: tern
+  kind: title_link
+  value: Tern
+  link: /work/tern/
+- id: wellbrief
+  kind: title_link
+  value: wellbrief
+  link: /work/wellbrief/
+- id: go-public
+  kind: title_link
+  value: go-public
+  link: /work/go-public/
+- id: company-brain-systems
+  kind: number
+  value: '17'
+  label: Company Brain
+  note: internal systems, from the tile line
+- id: document-intelligence-volume
+  kind: number
+  value: 100K+
+  label: Document Intelligence Platform
+  note: documents, from the tile line

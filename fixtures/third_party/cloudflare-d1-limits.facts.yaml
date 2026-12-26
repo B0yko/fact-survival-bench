@@ -1,0 +1,42 @@
+page: cloudflare-d1-limits
+url: https://developers.cloudflare.com/d1/platform/limits/
+title: Limits · Cloudflare D1 docs
+source: third-party
+licence: CC BY 4.0
+retrieved: '2026-12-06'
+attribution: Cloudflare, Inc. and contributors
+notes: 'D4 from the first table (one table only); D5 dropped: no definition list or term item; D6 from the first body paragraph.'
+facts:
+- id: databases-per-account
+  kind: table_cell
+  value: 'Workers Paid: 1,000,000.'
+  row: Databases per account
+  column: Limit
+  note: D1, limits table (first sentence of the cell)
+- id: max-database-size
+  kind: table_cell
+  value: 10 GB (Workers Paid) / 500 MB (Free)
+  row: Maximum database size
+  column: Limit
+  note: D2, limits table
+- id: time-travel-duration
+  kind: table_cell
+  value: 30 days (Workers Paid) / 7 days (Free)
+  row: Time Travel duration (point-in-time recovery)
+  column: Limit
+  note: D3, limits table, 4th row (the 3rd row was dropped in validation, see SELECTION.md)
+- id: time-travel-restores
+  kind: label_value
+  label: Maximum Time Travel restore operations
+  value: 10 restores per 10 minutes (per database)
+  note: D4, 5th row of the limits table (the 4th is used by D3)
+- id: other-storage-kv
+  kind: title_link
+  value: Workers KV
+  link: /kv/api/
+  note: D6, first link of the first body paragraph
+- id: sql-statement-length
+  kind: number
+  label: statement length of
+  value: 100 KB
+  note: D7, first prose quantity with a unique 3-word label

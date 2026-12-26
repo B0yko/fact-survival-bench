@@ -1,0 +1,42 @@
+page: k8s-resource-quotas
+url: https://kubernetes.io/docs/concepts/policy/resource-quotas/
+title: Resource Quotas | Kubernetes
+source: third-party
+licence: CC BY 4.0
+retrieved: '2026-12-06'
+attribution: The Kubernetes Authors
+notes: 'D5 dropped: no definition list or term item on the page.'
+facts:
+- id: limits-cpu
+  kind: table_cell
+  value: Across all pods in a non-terminal state, the sum of CPU limits cannot exceed this value.
+  row: limits.cpu
+  column: Description
+  note: D1, compute resource table
+- id: limits-memory
+  kind: table_cell
+  value: Across all pods in a non-terminal state, the sum of memory limits cannot exceed this value.
+  row: limits.memory
+  column: Description
+  note: D2, compute resource table
+- id: requests-cpu
+  kind: table_cell
+  value: Across all pods in a non-terminal state, the sum of CPU requests cannot exceed this value.
+  row: requests.cpu
+  column: Description
+  note: D3, compute resource table
+- id: storageclass-requests
+  kind: label_value
+  label: <storage-class-name>.storageclass.storage.k8s.io/requests.storage
+  value: Across all persistent volume claims associated with the <storage-class-name>, the sum of storage requests cannot exceed this value.
+  note: D4, storage table, first row with a unique label
+- id: next-quota-example
+  kind: title_link
+  value: detailed example for how to use resource quota
+  link: /docs/tasks/administer-cluster/quota-api-object/
+  note: D6, first What's next link
+- id: extended-quota-example
+  kind: number
+  label: quota e.g. requests.example.com/gpu
+  value: '4'
+  note: D7, first prose quantity with a unique 3-word label

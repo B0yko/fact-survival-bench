@@ -1,0 +1,20 @@
+page: figure-caption
+url: https://velo.example/blog/queue-replicas/
+title: Queue latency after the move to replicas | Velo Labs
+source: authored
+markdown_served: false
+summary: metrics stated only in a figure caption
+isolates: Metrics stated only in a <figcaption> under a chart.
+facts:
+- id: median-before
+  kind: number
+  label: Median latency
+  value: 212 ms
+- id: p99-after
+  kind: label_value
+  label: p99 latency
+  value: 610 ms after
+- id: error-rate-after
+  kind: label_value
+  label: Error rate
+  value: 0.07% after

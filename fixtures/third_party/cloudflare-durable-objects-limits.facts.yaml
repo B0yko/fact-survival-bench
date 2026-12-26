@@ -1,0 +1,42 @@
+page: cloudflare-durable-objects-limits
+url: https://developers.cloudflare.com/durable-objects/platform/limits/
+title: Limits · Cloudflare Durable Objects docs
+source: third-party
+licence: CC BY 4.0
+retrieved: '2026-12-06'
+attribution: Cloudflare, Inc. and contributors
+notes: 'D5 dropped: no term is unique; D6 from the first body paragraph.'
+facts:
+- id: number-of-objects
+  kind: table_cell
+  value: Unlimited (within an account or of a given class)
+  row: Number of Objects
+  column: Limit
+  note: D1, SQLite-backed limits table
+- id: max-classes
+  kind: table_cell
+  value: 500 (Workers Paid) / 100 (Free)
+  row: Maximum Durable Object classes (per account)
+  column: Limit
+  note: D2, limits table (footnote marker excluded)
+- id: storage-per-account
+  kind: table_cell
+  value: Unlimited (Workers Paid) / 5GB (Free)
+  row: Storage per account
+  column: Limit
+  note: D3, limits table (footnote marker excluded)
+- id: max-columns
+  kind: number
+  label: Maximum number of columns per table
+  value: '100'
+  note: D4, SQL limits table
+- id: workers-limits
+  kind: title_link
+  value: Workers limits
+  link: /workers/platform/limits/
+  note: D6, first link of the first body paragraph
+- id: outbound-body-size
+  kind: number
+  label: with fetch() to
+  value: 100 MiB
+  note: D7, first prose quantity with a unique 3-word label

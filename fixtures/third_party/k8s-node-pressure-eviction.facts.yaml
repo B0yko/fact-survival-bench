@@ -1,0 +1,46 @@
+page: k8s-node-pressure-eviction
+url: https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/
+title: Node-pressure Eviction | Kubernetes
+source: third-party
+licence: CC BY 4.0
+retrieved: '2026-12-06'
+attribution: The Kubernetes Authors
+facts:
+- id: signal-memory-available
+  kind: table_cell
+  value: memory.available := node.status.capacity[memory] - node.stats.memory.workingSet
+  row: memory.available
+  column: Description
+  note: D1, eviction signal table
+- id: signal-nodefs-available
+  kind: table_cell
+  value: nodefs.available := node.stats.fs.available
+  row: nodefs.available
+  column: Description
+  note: D2, eviction signal table
+- id: signal-nodefs-inodes
+  kind: table_cell
+  value: nodefs.inodesFree := node.stats.fs.inodesFree
+  row: nodefs.inodesFree
+  column: Description
+  note: D3, eviction signal table
+- id: flag-dead-containers-per-container
+  kind: label_value
+  label: --maximum-dead-containers-per-container
+  value: deprecated once old logs are stored outside of container's context
+  note: D4, deprecated flag table, first row with a unique label
+- id: eviction-soft
+  kind: label_value
+  label: evictionSoft
+  value: A set of eviction thresholds like memory.available<1.5Gi that can trigger pod eviction if held over the specified grace period.
+  note: D5, first term item
+- id: next-api-eviction
+  kind: title_link
+  value: API-initiated Eviction
+  link: /docs/concepts/scheduling-eviction/api-eviction/
+  note: D6, first What's next link
+- id: hard-grace-period
+  kind: number
+  label: kubelet uses a
+  value: 0s
+  note: D7, first prose quantity with a unique 3-word label

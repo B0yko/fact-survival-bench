@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Queue latency after the move to replicas | Velo Labs</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<header class="site-header"><nav><a href="/">Velo Labs</a> <a href="/products/">Products</a> <a href="/docs/">Docs</a> <a href="/blog/">Blog</a></nav></header>
+<main>
+<article>
+<h1>Queue latency after the move to replicas</h1>
+<p>We moved the queue from a single primary to three replicas in October. The chart below compares the two weeks before and after the move.</p>
+<h2>Before and after</h2>
+<figure class="chart">
+<img src="/img/latency-oct.png" alt="Line chart of request latency before and after the move to replicas">
+<figcaption>Median latency 212 ms before, 148 ms after; p99 latency 1,940 ms before, 610 ms after. Error rate 0.42% before, 0.07% after.</figcaption>
+</figure>
+<h2>About these numbers</h2>
+<p>All figures on this page were measured by our own team on production hardware, with the methods described in the linked notes, and they are updated whenever a release changes them.</p>
+<p>If a number here disagrees with a number in a release note, the release note is older: this page is regenerated from the same data on every release, and the archive keeps every earlier version.</p>
+<p>Questions about a figure go to the issue tracker, where each answer links the measurement it comes from, so anyone can check it against the raw data without asking us first.</p>
+</article>
+</main>
+<footer class="site-footer"><p>Velo Labs is a fictional company: this page is a test fixture of fact-survival.</p></footer>
+</body>
+</html>

@@ -1,0 +1,42 @@
+page: github-actions-billing
+url: https://docs.github.com/en/billing/concepts/product-billing/github-actions
+title: GitHub Actions billing - GitHub Docs
+source: third-party
+licence: CC BY 4.0
+retrieved: '2026-12-06'
+attribution: GitHub, Inc. and contributors
+notes: 'D5 dropped: no definition list or term item.'
+facts:
+- id: free-artifact-storage
+  kind: table_cell
+  value: 500 MB
+  row: GitHub Free
+  column: Artifact storage
+  note: D1, included usage table
+- id: pro-artifact-storage
+  kind: table_cell
+  value: 1 GB
+  row: GitHub Pro
+  column: Artifact storage
+  note: D2, included usage table
+- id: free-org-artifact-storage
+  kind: table_cell
+  value: 500 MB
+  row: GitHub Free for organizations
+  column: Artifact storage
+  note: D3, included usage table
+- id: linux-1-core-sku
+  kind: label_value
+  label: Linux 1-core (x64)
+  value: actions_linux_slim
+  note: D4, runner rate table
+- id: further-understanding-actions
+  kind: title_link
+  value: Understanding GitHub Actions
+  link: /en/actions/get-started/understand-github-actions
+  note: D6, first Further reading link
+- id: artifact-example-size
+  kind: number
+  label: If you store
+  value: 10 GB
+  note: D7, first prose quantity with a unique 3-word label

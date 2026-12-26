@@ -1,0 +1,46 @@
+page: k8s-pod-lifecycle
+url: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/
+title: Pod Lifecycle | Kubernetes
+source: third-party
+licence: CC BY 4.0
+retrieved: '2026-12-06'
+attribution: The Kubernetes Authors
+facts:
+- id: phase-pending
+  kind: table_cell
+  value: The Pod has been accepted by the Kubernetes cluster, but one or more of the containers has not been set up and made ready to run.
+  row: Pending
+  column: Description
+  note: D1, pod phase table
+- id: phase-running
+  kind: table_cell
+  value: The Pod has been bound to a node, and all of the containers have been created.
+  row: Running
+  column: Description
+  note: D2, pod phase table
+- id: phase-succeeded
+  kind: table_cell
+  value: All containers in the Pod have terminated in success, and will not be restarted.
+  row: Succeeded
+  column: Description
+  note: D3, pod phase table
+- id: exit-0-always
+  kind: label_value
+  label: 0 (Success)
+  value: Restarts
+  note: D4, first row of the exit code table
+- id: repeated-crashes
+  kind: label_value
+  label: Repeated crashes
+  value: After the initial crash Kubernetes applies an exponential backoff delay for subsequent restarts, described in restartPolicy.
+  note: D5, first term item with a unique term
+- id: next-lifecycle-handlers
+  kind: title_link
+  value: attaching handlers to container lifecycle events
+  link: /docs/tasks/configure-pod-container/attach-handler-lifecycle-event/
+  note: D6, first What's next link
+- id: grace-period-default
+  kind: number
+  label: which defaults to
+  value: 30 seconds
+  note: D7, first prose quantity with a unique 3-word label

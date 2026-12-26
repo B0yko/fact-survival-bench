@@ -1,0 +1,25 @@
+page: streamed-ssr
+url: https://velo.example/status/
+title: Status | Velo Labs
+source: authored
+markdown_served: false
+summary: content streamed into a hidden segment
+isolates: 'Progressive server rendering: a visible loading shell, the real content in a hidden segment
+  that a script swaps in.'
+facts:
+- id: frankfurt-uptime
+  kind: label_value
+  label: 'Frankfurt:'
+  value: 99.98% uptime
+- id: virginia-state
+  kind: label_value
+  label: 'Virginia:'
+  value: degraded since 14:20 UTC
+- id: virginia-uptime
+  kind: label_value
+  label: 'Virginia:'
+  value: 99.71% uptime
+- id: singapore-latency
+  kind: label_value
+  label: 'Singapore:'
+  value: 9 ms median latency

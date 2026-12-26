@@ -1,0 +1,46 @@
+page: wikipedia-titanium
+url: https://en.wikipedia.org/wiki/Titanium
+title: Titanium - Wikipedia
+source: third-party
+licence: CC BY-SA 4.0
+retrieved: 2026-12-06
+attribution: Wikipedia contributors
+revision: https://en.wikipedia.org/w/index.php?title=Titanium&oldid=1384300593
+facts:
+  - id: atomic-number
+    kind: number
+    label: Atomic number (Z)
+    value: "22"
+    note: W1, infobox row
+  - id: electron-configuration
+    kind: label_value
+    label: Electron configuration
+    value: "[Ar] 3d2 4s2"
+    note: W2, infobox row
+  - id: electrons-per-shell
+    kind: label_value
+    label: Electrons per shell
+    value: 2, 8, 10, 2
+    note: W3, infobox row
+  - id: china-production
+    kind: table_cell
+    value: "3,300"
+    row: China
+    column: thousand tonnes
+    note: W4, production table
+  - id: china-share
+    kind: table_cell
+    value: "35.3"
+    row: China
+    column: "% of total"
+    note: W5, production table
+  - id: lead-element-link
+    kind: title_link
+    value: chemical element
+    link: https://en.wikipedia.org/wiki/Chemical_element
+    note: W6, first lead link
+  - id: lead-atomic-number
+    kind: number
+    label: the atomic number
+    value: "22"
+    note: W7, first lead quantity with a unique 3-word label

@@ -1,0 +1,47 @@
+page: pricing-table
+url: https://notes.example/pricing
+title: Pricing | Northwind Notes
+source: authored
+markdown_served: false
+summary: pricing cards next to a comparison table
+isolates: >-
+  Plan cards: a div per plan with a heading, a price paragraph, a feature list and a
+  sign-up link, next to a comparison table and a few paragraphs of questions.
+facts:
+  - id: starter-price
+    kind: number
+    value: "$9"
+    label: Starter
+  - id: team-price
+    kind: number
+    value: "$29"
+    label: Team
+  - id: business-price
+    kind: number
+    value: "$79"
+    label: Business
+  - id: team-signup
+    kind: title_link
+    value: Start with Team
+    link: "/signup?plan=team"
+  - id: team-seats
+    kind: table_cell
+    value: "15"
+    row: Seats
+    column: Team
+  - id: business-storage
+    kind: table_cell
+    value: 1 TB
+    row: Storage
+    column: Business
+  - id: team-history
+    kind: table_cell
+    value: 1 year
+    row: Version history
+    column: Team
+  - id: cancel-retention
+    kind: label_value
+    label: if I cancel
+    value: ninety days
+    control: positive
+    note: A plain paragraph; every path must keep it.

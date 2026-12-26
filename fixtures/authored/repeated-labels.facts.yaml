@@ -1,0 +1,29 @@
+page: repeated-labels
+url: https://velo.example/bikes/aurora/
+title: Aurora cargo bikes | Velo Labs
+source: authored
+markdown_served: false
+summary: cards whose price badge comes before the model name
+isolates: Cards that repeat the same label (Price); each price badge comes before the model name in the
+  DOM.
+facts:
+- id: compact-price
+  kind: number
+  label: Aurora Compact
+  value: €2,490
+- id: long-price
+  kind: number
+  label: Aurora Long
+  value: €2,990
+- id: family-price
+  kind: number
+  label: Aurora Family
+  value: €3,490
+- id: long-weight
+  kind: label_value
+  label: Aurora Long
+  value: Weight 24 kg
+- id: family-weight
+  kind: label_value
+  label: Aurora Family
+  value: Weight 27 kg

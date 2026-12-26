@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this software or its method, please cite it using this metadata."
+type: software
+title: "fact-survival"
+abstract: >-
+  fact-survival measures the fact survival rate: the share of the facts a web page owner declares that an open fetch
+  path's output (the MCP fetch server with Readability.js, trafilatura, a Markdown version) still states bound to
+  their label, as scored by a deterministic positional matcher. Each lost fact is reported with what the path
+  produced instead.
+authors:
+  - family-names: "Boiko"
+    given-names: "Andrii"
+    website: "https://boiko.ai/"
+version: 0.1.2
+date-released: 2026-12-26
+repository-code: "https://github.com/B0yko/fact-survival-bench"
+url: "https://github.com/B0yko/fact-survival-bench"
+license: Apache-2.0
+keywords:
+  - fact survival rate
+  - ai-agents
+  - web-extraction
+  - readability
+  - trafilatura
+  - markdown
+  - mcp
+  - content-extraction
+  - llms-txt
+  - aeo
+  - rag
+  - benchmark

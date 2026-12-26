@@ -1,0 +1,20 @@
+page: card-image-link
+url: https://velo.example/guides/
+title: Guides | Velo Labs
+source: authored
+markdown_served: false
+summary: cards linked only on their image
+isolates: Cards whose only link is on a decorative image; the title itself is not linked.
+facts:
+- id: backups-guide
+  kind: title_link
+  value: Backups that restore
+  link: /guides/backups/
+- id: upgrades-guide
+  kind: title_link
+  value: Upgrades without downtime
+  link: /guides/upgrades/
+- id: alerts-guide
+  kind: title_link
+  value: Alerts worth waking up for
+  link: /guides/alerts/

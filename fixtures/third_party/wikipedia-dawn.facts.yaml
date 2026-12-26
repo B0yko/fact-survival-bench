@@ -1,0 +1,46 @@
+page: wikipedia-dawn
+url: https://en.wikipedia.org/wiki/Dawn_(spacecraft)
+title: Dawn (spacecraft) - Wikipedia
+source: third-party
+licence: CC BY-SA 4.0
+retrieved: 2026-12-06
+attribution: Wikipedia contributors
+revision: https://en.wikipedia.org/w/index.php?title=Dawn_(spacecraft)&oldid=1386626433
+facts:
+  - id: mission-type
+    kind: label_value
+    label: Mission type
+    value: Vesta/Ceres orbiter
+    note: W1, infobox row
+  - id: operator
+    kind: label_value
+    label: Operator
+    value: NASA / JPL
+    note: W2, infobox row
+  - id: satcat
+    kind: number
+    label: SATCAT no.
+    value: "32249"
+    note: W3, infobox row
+  - id: dec1-distance
+    kind: table_cell
+    value: "1,200,000"
+    row: December 1
+    column: distance (km)
+    note: W4, approach imaging table
+  - id: dec1-diameter
+    kind: table_cell
+    value: "9"
+    row: December 1
+    column: diameter (px)
+    note: W5, approach imaging table
+  - id: lead-probe-link
+    kind: title_link
+    value: space probe
+    link: https://en.wikipedia.org/wiki/Space_probe
+    note: W6, first lead link
+  - id: vesta-survey-length
+    kind: number
+    label: and completed a
+    value: 14-month
+    note: W7, first lead quantity with a unique 3-word label

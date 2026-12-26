@@ -1,0 +1,46 @@
+page: wikipedia-tallinn
+url: https://en.wikipedia.org/wiki/Tallinn
+title: Tallinn - Wikipedia
+source: third-party
+licence: CC BY-SA 4.0
+retrieved: 2026-12-06
+attribution: Wikipedia contributors
+revision: https://en.wikipedia.org/w/index.php?title=Tallinn&oldid=1389372606
+facts:
+  - id: first-written-record
+    kind: number
+    label: First confirmed written record
+    value: "1219"
+    note: W1, infobox row
+  - id: first-map-appearance
+    kind: number
+    label: First possible appearance on map
+    value: "1154"
+    note: W2, infobox row
+  - id: boroughs
+    kind: number
+    label: Boroughs
+    value: 8 districts
+    note: W3, infobox row
+  - id: haabersti-population
+    kind: table_cell
+    value: "51,014"
+    row: Haabersti
+    column: Population (2025)
+    note: W4, districts table
+  - id: haabersti-area
+    kind: table_cell
+    value: 22.26 km2 (8.6 sq mi)
+    row: Haabersti
+    column: Area
+    note: W5, districts table
+  - id: lead-capital-link
+    kind: title_link
+    value: capital
+    link: https://en.wikipedia.org/wiki/Capital_city
+    note: W6, first lead link
+  - id: metro-population
+    kind: number
+    label: is estimated at
+    value: "647,024"
+    note: W7, first lead quantity with a unique 3-word label

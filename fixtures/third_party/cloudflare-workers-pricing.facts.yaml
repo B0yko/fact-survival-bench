@@ -1,0 +1,42 @@
+page: cloudflare-workers-pricing
+url: https://developers.cloudflare.com/workers/platform/pricing/
+title: Pricing · Cloudflare Workers docs
+source: third-party
+licence: CC BY 4.0
+retrieved: '2026-12-06'
+attribution: Cloudflare, Inc. and contributors
+notes: 'D3 from column 3 (the first table has 2 rows); D4 dropped: no row of the second table has a unique label; D6 from the first paragraph (no next section).'
+facts:
+- id: free-requests
+  kind: table_cell
+  value: 100,000 per day
+  row: Free
+  column: Requests
+  note: D1, plan table (the header's superscript is plain text, not a footnote link)
+- id: standard-requests
+  kind: table_cell
+  value: 10 million included per month +$0.30 per additional million
+  row: Standard
+  column: Requests
+  note: D2, plan table
+- id: free-duration
+  kind: table_cell
+  value: No charge for duration
+  row: Free
+  column: Duration
+  note: D3, plan table, column 3
+- id: sqlite-backed
+  kind: label_value
+  label: SQLite-backed Durable Objects (recommended)
+  value: SQLite storage backend is recommended for all new Durable Object classes.
+  note: D5, first term item with a unique term
+- id: free-plan-limits
+  kind: title_link
+  value: Free plan limits
+  link: /workers/platform/limits/#account-plan-limits
+  note: D6, first link of the first paragraph
+- id: minimum-charge
+  kind: number
+  label: minimum charge of
+  value: $5 USD
+  note: D7, first prose quantity with a unique 3-word label

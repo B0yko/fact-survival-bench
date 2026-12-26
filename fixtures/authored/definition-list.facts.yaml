@@ -1,0 +1,24 @@
+page: definition-list
+url: https://velo.example/docs/limits/
+title: Limits | Velo Labs docs
+source: authored
+markdown_served: false
+summary: label and value pairs in a definition list
+isolates: 'Label and value pairs in a <dl>: each <dt> must stay attached to its <dd>.'
+facts:
+- id: max-request-size
+  kind: label_value
+  label: Maximum request size
+  value: 100 MB
+- id: max-response-time
+  kind: label_value
+  label: Maximum response time
+  value: 30 seconds
+- id: requests-per-minute
+  kind: number
+  label: Requests per minute
+  value: 1,200
+- id: concurrent-connections
+  kind: number
+  label: Concurrent connections
+  value: '250'

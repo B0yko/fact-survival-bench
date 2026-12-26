@@ -1,0 +1,42 @@
+page: cloudflare-workers-limits
+url: https://developers.cloudflare.com/workers/platform/limits/
+title: Limits · Cloudflare Workers docs
+source: third-party
+licence: CC BY 4.0
+retrieved: '2026-12-06'
+attribution: Cloudflare, Inc. and contributors
+notes: 'D5 dropped: no definition list or term item on the page.'
+facts:
+- id: free-requests
+  kind: table_cell
+  value: 100,000/day
+  row: Requests
+  column: Workers Free
+  note: D1, account plan table
+- id: free-cpu-time
+  kind: table_cell
+  value: 10 ms
+  row: CPU time
+  column: Workers Free
+  note: D2, account plan table
+- id: free-memory
+  kind: table_cell
+  value: 128 MB
+  row: Memory
+  column: Workers Free
+  note: D3, account plan table
+- id: url-size
+  kind: number
+  label: URL size
+  value: 16 KB
+  note: D4, request limits table
+- id: related-kv-limits
+  kind: title_link
+  value: KV limits
+  link: /kv/platform/limits/
+  note: D6, first Related resources link
+- id: max-body-size
+  kind: number
+  label: size up to
+  value: 5 GB
+  note: D7, first prose quantity with a unique 3-word label

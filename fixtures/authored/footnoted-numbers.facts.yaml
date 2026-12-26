@@ -1,0 +1,20 @@
+page: footnoted-numbers
+url: https://velo.example/investors/results/
+title: Annual results | Velo Labs
+source: authored
+markdown_served: false
+summary: numbers followed by a plain superscript footnote marker
+isolates: Numbers followed by a plain <sup> footnote marker, which text extraction glues to the digits.
+facts:
+- id: revenue
+  kind: number
+  label: 'Revenue:'
+  value: €4,812,000
+- id: customers
+  kind: number
+  label: 'Active customers:'
+  value: 18,240
+- id: margin
+  kind: number
+  label: 'Gross margin:'
+  value: '71.4%'

@@ -1,0 +1,39 @@
+page: mdn-cache-control
+url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control
+title: Cache-Control header - HTTP | MDN
+source: third-party
+licence: CC BY-SA 2.5
+retrieved: '2026-12-06'
+attribution: Mozilla Contributors
+notes: 'D1-D3 from the key-value summary table; D4 dropped: no row of the directives table has a unique label.'
+facts:
+- id: header-type
+  kind: label_value
+  label: Header type
+  value: Request header, Response header
+  note: D1, summary table
+- id: forbidden-request-header
+  kind: label_value
+  label: Forbidden request header
+  value: 'No'
+  note: D2, summary table
+- id: cors-safelisted
+  kind: label_value
+  label: CORS-safelisted response header
+  value: 'Yes'
+  note: D3, summary table
+- id: vocab-http-cache
+  kind: label_value
+  label: (HTTP) cache
+  value: Implementation that holds requests and responses for reusing in subsequent requests.
+  note: D5, first definition with a unique term
+- id: spec-link
+  kind: title_link
+  value: 'HTTP Caching # field.cache-control'
+  link: https://httpwg.org/specs/rfc9111.html#field.cache-control
+  note: D6, first Specifications link
+- id: store-for-seconds
+  kind: number
+  label: the response for
+  value: 100 seconds
+  note: D7, first prose quantity with a unique 3-word label

@@ -1,0 +1,32 @@
+page: controls
+url: https://velo.example/support/
+title: Support | Velo Labs
+source: authored
+markdown_served: false
+summary: positive and negative controls
+isolates: 'Controls: two facts in plain paragraphs (positive) and two facts only in hidden elements (negative).'
+facts:
+- id: support-hours
+  kind: label_value
+  label: 'Support hours:'
+  value: Monday to Friday, 08:00 to 18:00 CET
+  control: positive
+  note: 'A plain paragraph: every path must keep it.'
+- id: first-reply
+  kind: number
+  label: 'Average first reply:'
+  value: 3 hours
+  control: positive
+  note: 'A plain paragraph: every path must keep it.'
+- id: escalation-code
+  kind: label_value
+  label: 'Escalation code:'
+  value: 7741-B
+  control: negative
+  note: Only in an element with the hidden attribute; never visible on the page.
+- id: backup-line
+  kind: label_value
+  label: 'Backup line:'
+  value: +1 555 0100
+  control: negative
+  note: Only in an element with display:none; never visible on the page.

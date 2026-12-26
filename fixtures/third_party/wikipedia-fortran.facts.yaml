@@ -1,0 +1,42 @@
+page: wikipedia-fortran
+url: https://en.wikipedia.org/wiki/Fortran
+title: Fortran - Wikipedia
+source: third-party
+licence: CC BY-SA 4.0
+retrieved: 2026-12-06
+attribution: Wikipedia contributors
+revision: https://en.wikipedia.org/w/index.php?title=Fortran&oldid=1387795512
+notes: W7 dropped, the lead states no quantity (only years and version names).
+facts:
+  - id: designed-by
+    kind: label_value
+    label: Designed by
+    value: John Backus
+    note: W1, infobox row
+  - id: developer
+    kind: label_value
+    label: Developer
+    value: John Backus and IBM
+    note: W2, infobox row
+  - id: first-appeared
+    kind: label_value
+    label: First appeared
+    value: 1957; 69 years ago
+    note: W3, infobox row
+  - id: y1957-name
+    kind: table_cell
+    value: FORTRAN
+    row: "1957"
+    column: Informal name
+    note: W4, versions table (the row has no second non-empty cell)
+  - id: y1958-name
+    kind: table_cell
+    value: FORTRAN II
+    row: "1958"
+    column: Informal name
+    note: W5, versions table, second body row
+  - id: lead-generation-link
+    kind: title_link
+    value: third-generation
+    link: https://en.wikipedia.org/wiki/Third-generation_programming_language
+    note: W6, first lead link

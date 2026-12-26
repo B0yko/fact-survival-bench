@@ -1,0 +1,25 @@
+# The README is the repo's own page. tests/test_readme_survives.py records, per path, which of
+# these facts it keeps; links are the canonical repo URLs GitHub resolves them to.
+page: readme
+url: https://github.com/B0yko/fact-survival-bench
+facts:
+  - id: concept
+    kind: label_value
+    label: fact survival rate
+    value: the share of a page's declared facts that a fetch path's output still states bound to their label
+  - id: install
+    kind: label_value
+    label: Install
+    value: uv run fact-survival setup-node
+  - id: method-link
+    kind: title_link
+    value: docs/method.md
+    link: https://github.com/B0yko/fact-survival-bench/blob/main/docs/method.md
+  - id: licences-link
+    kind: title_link
+    value: fixtures/LICENSES.md
+    link: https://github.com/B0yko/fact-survival-bench/blob/main/fixtures/LICENSES.md
+  - id: webmainbench
+    kind: label_value
+    label: WebMainBench
+    value: edit distance, TEDS

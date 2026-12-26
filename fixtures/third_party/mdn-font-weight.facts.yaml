@@ -1,0 +1,42 @@
+page: mdn-font-weight
+url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-weight
+title: font-weight CSS property - CSS | MDN
+source: third-party
+licence: CC BY-SA 2.5
+retrieved: '2026-12-06'
+attribution: Mozilla Contributors
+notes: 'D5 dropped: no definition term is unique on the page.'
+facts:
+- id: bolder-from-100
+  kind: table_cell
+  value: '400'
+  row: '100'
+  column: bolder
+  note: D1, relative weights table
+- id: bolder-from-200
+  kind: table_cell
+  value: '400'
+  row: '200'
+  column: bolder
+  note: D2, relative weights table
+- id: bolder-from-300
+  kind: table_cell
+  value: '400'
+  row: '300'
+  column: bolder
+  note: D3, relative weights table
+- id: weight-950-name
+  kind: label_value
+  label: '950'
+  value: Extra Black (Ultra Black)
+  note: D4, weight name table, first row with a unique label
+- id: spec-link
+  kind: title_link
+  value: 'CSS Fonts Module Level 4 # font-weight-prop'
+  link: https://drafts.csswg.org/css-fonts/#font-weight-prop
+  note: D6, first Specifications link
+- id: thin-weight
+  kind: number
+  label: are considered — thin
+  value: '100'
+  note: D7, first prose quantity with a unique 3-word label

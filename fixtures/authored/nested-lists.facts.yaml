@@ -1,0 +1,24 @@
+page: nested-lists
+url: https://velo.example/docs/quotas/
+title: Quotas | Velo Labs docs
+source: authored
+markdown_served: false
+summary: values in nested lists under the item that names them
+isolates: Values in nested lists, bound to the parent item that names the plan.
+facts:
+- id: free-builds
+  kind: number
+  label: Free plan
+  value: '20'
+- id: team-minutes
+  kind: number
+  label: Team plan
+  value: 12,000
+- id: enterprise-builds
+  kind: label_value
+  label: Enterprise plan
+  value: 'Builds per day: unlimited'
+- id: enterprise-minutes
+  kind: number
+  label: Enterprise plan
+  value: 100,000

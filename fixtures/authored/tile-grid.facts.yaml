@@ -1,0 +1,32 @@
+page: tile-grid
+url: https://velo.example/products/
+title: Products | Velo Labs
+source: authored
+markdown_served: false
+summary: tiles that are one link around image, title and metric
+isolates: A grid of tiles where each tile is one link wrapping an image, a title and a metric.
+facts:
+- id: atlas-link
+  kind: title_link
+  value: Atlas
+  link: /products/atlas/
+- id: beacon-link
+  kind: title_link
+  value: Beacon
+  link: /products/beacon/
+- id: cinder-link
+  kind: title_link
+  value: Cinder
+  link: /products/cinder/
+- id: delta-link
+  kind: title_link
+  value: Delta
+  link: /products/delta/
+- id: atlas-latency
+  kind: number
+  value: 41 ms
+  label: Atlas
+- id: beacon-latency
+  kind: number
+  value: 18 ms
+  label: Beacon

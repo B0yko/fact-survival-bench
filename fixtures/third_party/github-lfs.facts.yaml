@@ -1,0 +1,42 @@
+page: github-lfs
+url: https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-git-large-file-storage
+title: About Git Large File Storage - GitHub Docs
+source: third-party
+licence: CC BY 4.0
+retrieved: '2026-12-06'
+attribution: GitHub, Inc. and contributors
+notes: 'D4 from the 4th row (one table only); D5 dropped: no definition list or term item.'
+facts:
+- id: free-max-file
+  kind: table_cell
+  value: 2 GB
+  row: GitHub Free
+  column: Maximum file size
+  note: D1, file size table
+- id: pro-max-file
+  kind: table_cell
+  value: 2 GB
+  row: GitHub Pro
+  column: Maximum file size
+  note: D2, file size table
+- id: team-max-file
+  kind: table_cell
+  value: 4 GB
+  row: GitHub Team
+  column: Maximum file size
+  note: D3, file size table
+- id: enterprise-max-file
+  kind: number
+  label: GitHub Enterprise Cloud
+  value: 5 GB
+  note: D4, 4th row of the file size table
+- id: further-collaboration
+  kind: title_link
+  value: Collaboration with Git Large File Storage
+  link: /en/repositories/working-with-files/managing-large-files/collaboration-with-git-large-file-storage
+  note: D6, first Further reading link
+- id: per-file-limit
+  kind: number
+  label: per-file limit of
+  value: 5 GB
+  note: D7, first prose quantity with a unique 3-word label
