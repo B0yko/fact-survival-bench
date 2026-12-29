@@ -30,11 +30,14 @@ Optional page keys: `source` (authored | third-party | example), `licence`, `ret
 
 from __future__ import annotations
 
+import math
+from collections.abc import Hashable
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
 import yaml
+from yaml.nodes import MappingNode
 
 from .normalize import normalize, normalize_url, parse_number
 
@@ -92,10 +95,30 @@ class FactSet:
         return seen
 
 
+class _FactsLoader(yaml.SafeLoader):
+    """Reject ambiguous declarations instead of silently taking the last value."""
+
+    def construct_mapping(self, node: MappingNode, deep: bool = False) -> dict[Hashable, Any]:
+        self.flatten_mapping(node)
+        seen = set()
+        for key_node, _ in node.value:
+            key = self.construct_object(key_node)
+            if not isinstance(key, str):
+                raise yaml.YAMLError(f"line {key_node.start_mark.line + 1}: expected a text key")
+            if key in seen:
+                raise yaml.YAMLError(f"line {key_node.start_mark.line + 1}: duplicate key {key!r}")
+            seen.add(key)
+        return super().construct_mapping(node, deep=deep)
+
+
 def _require(entry: dict[str, Any], key: str, where: str) -> str:
     value = entry.get(key)
     if value is None or str(value).strip() == "":
         raise FactsError(f"{where}: '{key}' is required")
+    if isinstance(value, (bool, list, dict, set, bytes)) or (
+        isinstance(value, float) and not math.isfinite(value)
+    ):
+        raise FactsError(f"{where}: '{key}' must be text or a finite number; quote literal text")
     return str(value)
 
 
@@ -118,6 +141,12 @@ def parse_facts(data: Any, origin: str = "<facts>") -> FactSet:
         if fid in ids:
             raise FactsError(f"{where}: duplicate id")
         ids.add(fid)
+        for key in entry:
+            if key not in Fact.__dataclass_fields__:
+                raise FactsError(f"{where}: unknown fact field {key!r}")
+        for key in ("label", "link", "row", "column", "row_column", "note"):
+            if entry.get(key) is not None:
+                _require(entry, key, where)
         kind = _require(entry, "kind", where)
         if kind not in KINDS:
             raise FactsError(f"{where}: kind must be one of {', '.join(KINDS)}")
@@ -155,7 +184,7 @@ def parse_facts(data: Any, origin: str = "<facts>") -> FactSet:
 
 def load_facts(path: Path) -> FactSet:
     try:
-        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+        data = yaml.load(path.read_text(encoding="utf-8"), Loader=_FactsLoader)
     except OSError as e:
         raise FactsError(f"{path}: {e.strerror}") from e
     except yaml.YAMLError as e:

@@ -101,8 +101,9 @@ def discover(root: Path | None = None) -> list[Fixture]:
     found = []
     for facts_file in sorted(root.rglob("*" + FACTS_SUFFIX)):
         html = facts_file.with_name(facts_file.name.removesuffix(FACTS_SUFFIX) + ".html")
-        if html.is_file():
-            found.append(load_fixture(html, facts_file, facts_file.parent.name))
+        if not html.is_file():
+            raise FactsError(f"{facts_file}: missing HTML fixture {html.name}")
+        found.append(load_fixture(html, facts_file, facts_file.parent.name))
     order = {g: i for i, g in enumerate(GROUPS)}
     return sorted(found, key=lambda f: (order.get(f.group, len(GROUPS)), f.name))
 

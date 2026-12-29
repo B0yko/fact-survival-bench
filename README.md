@@ -29,7 +29,7 @@ Use Node.js 24 with npm to reproduce these results ([why the major version matte
 ```sh
 git clone https://github.com/B0yko/fact-survival-bench.git fact-survival
 cd fact-survival
-uv sync
+uv sync --locked
 uv run fact-survival setup-node
 uv run fact-survival demo
 ```
@@ -38,6 +38,12 @@ The initial sync and `setup-node` can download dependencies. The demo and corpus
 `setup-node` installs the [locked dependencies](src/fact_survival/node/) in `~/.cache/fact-survival/`.
 Without them, `mcp-fetch` uses the server's Python fallback for HTML and `readability-js` reports an error.
 `make results` requires Readability.js to work on every page.
+
+### Can I reproduce the scores without fetching the pages?
+
+Yes. After setup, `uv run --locked --offline fact-survival results --check` runs the bundled snapshots again
+and compares the [machine-readable results](results/results.json), [report](results/report.md) and generated
+README blocks. It does not update them or contact the original sites.
 
 ## Offline demo
 
@@ -123,6 +129,13 @@ facts:
 `mcp-fetch` and `markdown-route` get that response. The HTML columns use a separate request. If the site doesn't
 return HTML for comparison, `check` stops rather than scoring another format as HTML. Relative output links resolve
 against the final URL after redirects. Add `--json` to `run` or `check` for machine-readable output.
+
+For a CI check, add `--strict`. A failed extractor now returns a nonzero exit code while `--json` still reports
+each outcome on stdout. A missing fact is a measurement, not an extractor failure. The MCP server's own
+fallback is a valid result for that path. Select `--path readability-js` to require that engine.
+
+Use one YAML key per field and quote text that looks like a boolean. Repeating a fixture, for example by
+passing both a file and its directory, stops the run before extraction.
 
 For a separate, model-dependent measurement, `agent` runs a CLI you supply. It splits the command into arguments
 without a shell and replaces `{url}` inside each argument, or appends the URL. A failed run counts as an error,
@@ -271,6 +284,8 @@ make test-no-node   # the same suite with every node hidden from PATH: the suppo
   them, explainable per fact.
 - [unglue](https://github.com/kotophalk/unglue) documents label-value welding in trafilatura and readability and
   keeps block boundaries through extraction.
+
+[Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 ## Citation
 

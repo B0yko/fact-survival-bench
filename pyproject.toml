@@ -81,7 +81,7 @@ packages = ["src/fact_survival"]
 [tool.hatch.build.targets.sdist]
 include = [
     "src", "fixtures", "tests", "docs", "results", "scripts", "README.md", "LICENSE", "CHANGELOG.md",
-    "CITATION.cff", "SECURITY.md", "Makefile",
+    "CITATION.cff", "SECURITY.md", "CONTRIBUTING.md", "Makefile", "uv.lock",
 ]
 
 [tool.ruff]

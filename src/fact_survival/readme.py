@@ -12,6 +12,7 @@ import re
 from collections import Counter
 from dataclasses import asdict
 from pathlib import Path
+from typing import Any
 
 import yaml
 
@@ -238,10 +239,19 @@ def check(path: Path, new: dict[str, str]) -> list[str]:
     return problems
 
 
+def _unique_fields(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    obj = {}
+    for key, value in pairs:
+        if key in obj:
+            raise ValueError(f"duplicate key: {key}")
+        obj[key] = value
+    return obj
+
+
 def same_results(committed: str, fresh: str) -> bool:
     """results.json equality, ignoring versions that vary by machine (Node.js)."""
     try:
-        a, b = json.loads(committed), json.loads(fresh)
+        a, b = (json.loads(text, object_pairs_hook=_unique_fields) for text in (committed, fresh))
     except ValueError:
         return False
     for data in (a, b):
@@ -249,4 +259,5 @@ def same_results(committed: str, fresh: str) -> bool:
             return False
         for key in VOLATILE_VERSIONS:
             data["versions"].pop(key, None)
-    return bool(a == b)
+    # Python considers True == 1 and False == 0. Machine-readable count types matter.
+    return json.dumps(a, sort_keys=True) == json.dumps(b, sort_keys=True)

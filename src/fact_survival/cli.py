@@ -84,27 +84,54 @@ def _print_result(result: FixtureResult, show_output: str | None) -> None:
 def _targets(args: argparse.Namespace) -> list[Fixture]:
     if args.facts and (len(args.target) != 1 or Path(args.target[0]).is_dir()):
         raise FactsError("--facts requires a single HTML file as the target")
-    if not args.target:
-        return discover()
-    fixtures: list[Fixture] = []
+    fixtures: list[Fixture] = [] if args.target else discover()
     for target in args.target:
         path = Path(target)
         if path.is_dir():
-            fixtures += discover(path)
+            group = discover(path)
+            if not group:
+                raise FactsError(f"{path}: no fixtures found")
+            fixtures += group
         else:
             facts = Path(args.facts) if args.facts else None
             fixtures.append(load_fixture(path, facts))
     if not fixtures:
         raise FactsError("no fixtures found (a fixture is NAME.html next to NAME.facts.yaml)")
+    seen: set[tuple[str, str]] = set()
+    for fixture in fixtures:
+        identity = fixture.group, fixture.name
+        if identity in seen:
+            raise FactsError(f"duplicate fixture: {fixture.group}/{fixture.name}")
+        seen.add(identity)
     return fixtures
+
+
+def _path_errors(results: list[FixtureResult]) -> list[str]:
+    return [
+        f"{r.fixture.group}/{r.fixture.name} {name}: {pr.output.error}"
+        for r in results
+        for name, pr in r.paths.items()
+        if pr.output.error
+    ]
+
+
+def _status(results: list[FixtureResult], strict: bool) -> int:
+    errors = _path_errors(results)
+    if strict and errors:
+        for error in errors:
+            print(f"error: {error}", file=sys.stderr)
+        return 1
+    return 0
 
 
 def cmd_run(args: argparse.Namespace) -> int:
     only = tuple(args.path) if args.path else PATH_NAMES
+    if args.show_output and args.show_output not in only:
+        raise FactsError("--show-output requires a selected path")
     results = [run_fixture(f, only) for f in _targets(args)]
     if args.json:
         sys.stdout.write(dumps(to_json(results, versions())))
-        return 0
+        return _status(results, args.strict)
     for result in results:
         _print_result(result, args.show_output)
     groups = sorted({r.fixture.group for r in results})
@@ -116,7 +143,7 @@ def cmd_run(args: argparse.Namespace) -> int:
         print(f"{group}: kept, controls excluded: {summary}")
     if results and "mcp-fetch" in results[0].paths:
         print(engine_line(results[0], versions()))
-    return 0
+    return _status(results, args.strict)
 
 
 class FetchError(RuntimeError):
@@ -201,21 +228,26 @@ def cmd_check(args: argparse.Namespace) -> int:
         result.paths[name] = PathResult(output, outcomes_for(facts, output, base))
     if args.json:
         sys.stdout.write(dumps(to_json([result], versions())))
-        return 0
+        return _status([result], args.strict)
     _print_result(result, args.show_output)
     if markdown is None:
         kind = first.content_type.split(";")[0].strip() or "no Content-Type"
         print(f"markdown-route: the URL answered the fetch server's Accept header with {kind}.")
     print(engine_line(result, versions()))
-    return 0
+    return _status([result], args.strict)
 
 
 def agent_argv(command: str, url: str) -> list[str]:
     """The command as an argv, the URL substituted into its arguments (never into shell
     source): every `{url}` is replaced, or the URL is appended when there is none."""
-    argv = shlex.split(command)
+    try:
+        argv = shlex.split(command)
+    except ValueError as exc:
+        raise FactsError(f"--cmd: {exc}") from exc
     if not argv:
         raise FactsError("--cmd is empty")
+    if "{url}" in argv[0]:
+        raise FactsError("--cmd: {url} belongs in an argument, not the executable")
     if any("{url}" in a for a in argv):
         return [a.replace("{url}", url) for a in argv]
     return [*argv, url]
@@ -238,9 +270,9 @@ def cmd_agent(args: argparse.Namespace) -> int:
         start = time.monotonic()
         try:
             done = subprocess.run(
-                argv, capture_output=True, text=True, timeout=args.timeout, check=False
+                argv, capture_output=True, encoding="utf-8", timeout=args.timeout, check=False
             )
-        except (OSError, subprocess.TimeoutExpired) as e:
+        except (OSError, UnicodeDecodeError, subprocess.TimeoutExpired) as e:
             print(f"run {i + 1}: error: {e}")
             columns.append(None)
             failed += 1
@@ -294,12 +326,7 @@ def cmd_results(args: argparse.Namespace) -> int:
         return 2
     results = run_corpus()
     v = versions()
-    failures = [
-        f"{r.fixture.group}/{r.fixture.name} {name}: {pr.output.error}"
-        for r in results
-        for name, pr in r.paths.items()
-        if pr.output.error
-    ]
+    failures = _path_errors(results)
     if failures and not args.allow_fallback:
         for line in failures:
             print(f"error: {line}", file=sys.stderr)
@@ -374,14 +401,20 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("target", nargs="*", help="NAME.html (with NAME.facts.yaml) or a directory")
     run.add_argument("--facts", help="facts file for a single HTML target")
     run.add_argument("--path", action="append", choices=PATH_NAMES, help="only these paths")
-    run.add_argument("--show-output", choices=PATH_NAMES, help="print this path's Markdown")
-    run.add_argument("--json", action="store_true", help="print results as JSON")
+    run_format = run.add_mutually_exclusive_group()
+    run_format.add_argument("--show-output", choices=PATH_NAMES, help="print this path's Markdown")
+    run_format.add_argument("--json", action="store_true", help="print results as JSON")
+    run.add_argument("--strict", action="store_true", help="return nonzero on extractor errors")
 
     check = sub.add_parser("check", help="a live URL through every path; stores nothing")
     check.add_argument("url")
     check.add_argument("--facts", required=True, help="the page's facts file (YAML)")
-    check.add_argument("--show-output", choices=PATH_NAMES, help="print this path's Markdown")
-    check.add_argument("--json", action="store_true", help="print results as JSON")
+    check_format = check.add_mutually_exclusive_group()
+    check_format.add_argument(
+        "--show-output", choices=PATH_NAMES, help="print this path's Markdown"
+    )
+    check_format.add_argument("--json", action="store_true", help="print results as JSON")
+    check.add_argument("--strict", action="store_true", help="return nonzero on extractor errors")
 
     agent = sub.add_parser(
         "agent", help="black-box: what an agent CLI printed for a URL (model-dependent)"
